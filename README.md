@@ -1,4 +1,4 @@
-# MCRM
+# OpenBoards
 
 **An open-source, self-hosted alternative to Trello.** Organize work in panels and tasks, collaborate through comments and mentions, and sign in with your Google Workspace.
 
@@ -6,7 +6,7 @@
 
 ## 🚀 Getting started
 
-MCRM is a Next.js app backed by PostgreSQL. You will need:
+OpenBoards is a Next.js app backed by PostgreSQL. You will need:
 
 - [Node.js](https://nodejs.org) 20.9 or later
 - [Docker](https://www.docker.com) (for the local PostgreSQL database), or any PostgreSQL 17 instance
