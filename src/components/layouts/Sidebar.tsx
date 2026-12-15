@@ -2,14 +2,15 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { BriefcaseIcon, HomeIcon, ShieldIcon } from 'lucide-react';
+import { SquareKanban, HomeIcon, ShieldIcon } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import type { BoardSummary } from '@/types/board';
 
 const NAV_ITEMS = [
   { href: '/home', label: 'Início', Icon: HomeIcon },
-  { href: '/dashboard', label: 'Trabalho', Icon: BriefcaseIcon },
+  { href: '/dashboard', label: 'Quadros', Icon: SquareKanban },
 ];
+
 
 export const NAV_ITEM_CLASS =
   'flex items-center gap-2 rounded-md px-2 py-1.5 text-sm text-sidebar-foreground/80 hover:bg-muted';
