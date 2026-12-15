@@ -1,12 +1,13 @@
-import { EyeIcon } from 'lucide-react';
 import { LabelFilter } from '@/components/features/board/LabelFilter';
-import { Button } from '@/components/ui/Button';
+import { MemberFilter } from '@/components/features/board/MemberFilter';
 import { cn } from '@/lib/utils';
-import type { BoardLabel } from '@/types/board';
+import type { BoardLabel, BoardUser } from '@/types/board';
 
 interface BoardFiltersProps {
-  isOnlyMine: boolean;
-  onToggleOnlyMine: () => void;
+  users: BoardUser[];
+  currentUserId: string;
+  selectedMemberIds: string[];
+  onChangeMembers: (userIds: string[]) => void;
   labels: BoardLabel[];
   selectedLabel: BoardLabel | null;
   onSelectLabel: (labelId: string | null) => void;
@@ -15,8 +16,10 @@ interface BoardFiltersProps {
 }
 
 export function BoardFilters({
-  isOnlyMine,
-  onToggleOnlyMine,
+  users,
+  currentUserId,
+  selectedMemberIds,
+  onChangeMembers,
   labels,
   selectedLabel,
   onSelectLabel,
@@ -31,14 +34,12 @@ export function BoardFilters({
           hasBackground && 'rounded-lg bg-background p-1'
         )}
       >
-        <Button
-          variant={isOnlyMine ? 'default' : 'outline'}
-          size="sm"
-          aria-pressed={isOnlyMine}
-          onClick={onToggleOnlyMine}
-        >
-          <EyeIcon /> Minhas tarefas
-        </Button>
+        <MemberFilter
+          users={users}
+          currentUserId={currentUserId}
+          selectedIds={selectedMemberIds}
+          onChange={onChangeMembers}
+        />
         <LabelFilter
           labels={labels}
           selectedLabel={selectedLabel}

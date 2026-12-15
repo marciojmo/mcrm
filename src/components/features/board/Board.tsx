@@ -58,7 +58,7 @@ export function Board({
   const [syncedPanels, setSyncedPanels] = useState(serverPanels);
   const router = useRouter();
   const { bfcacheId } = router;
-  const [isOnlyMine, setIsOnlyMine] = useState(false);
+  const [filterMemberIds, setFilterMemberIds] = useState<string[]>([]);
   const [filterLabelId, setFilterLabelId] = useState<string | null>(null);
   const [openTaskId, setOpenTaskId] = useState(initialTaskId);
   const [syncedBfcacheId, setSyncedBfcacheId] = useState(bfcacheId);
@@ -76,7 +76,7 @@ export function Board({
     }
     router.push(`/dashboard/${reference.boardId}?task=${reference.taskId}`);
   }
-  const isDragPaused = isOnlyMine || filterLabelId !== null;
+  const isDragPaused = filterMemberIds.length > 0 || filterLabelId !== null;
   const {
     sensors,
     activeTask,
@@ -92,7 +92,7 @@ export function Board({
   }
 
   const visiblePanels = filterBoardPanels(panels, {
-    memberId: isOnlyMine ? currentUserId : null,
+    memberIds: filterMemberIds,
     labelId: filterLabelId,
   });
   const backgroundValue = getBoardBackgroundValue(background);
@@ -131,8 +131,10 @@ export function Board({
           hasBackground={Boolean(backgroundValue)}
         />
         <BoardFilters
-          isOnlyMine={isOnlyMine}
-          onToggleOnlyMine={() => setIsOnlyMine((current) => !current)}
+          users={users}
+          currentUserId={currentUserId}
+          selectedMemberIds={filterMemberIds}
+          onChangeMembers={setFilterMemberIds}
           labels={boardLabels}
           selectedLabel={
             labels.find((label) => label.id === filterLabelId) ?? null
