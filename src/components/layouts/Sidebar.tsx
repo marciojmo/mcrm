@@ -11,7 +11,6 @@ const NAV_ITEMS = [
   { href: '/dashboard', label: 'Quadros', Icon: SquareKanban },
 ];
 
-
 export const NAV_ITEM_CLASS =
   'flex items-center gap-2 rounded-md px-2 py-1.5 text-sm text-sidebar-foreground/80 hover:bg-muted';
 export const NAV_ACTIVE_CLASS =
@@ -77,7 +76,7 @@ export function SidebarNav({
       {isAdmin && (
         <Link href="/admin" className={NAV_ITEM_CLASS} onClick={onNavigate}>
           <ShieldIcon className="size-4" />
-          God mode
+          Modo Administrador
         </Link>
       )}
     </>
