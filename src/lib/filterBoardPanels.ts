@@ -1,20 +1,21 @@
 import type { BoardPanel } from '@/types/board';
 
 interface BoardFilter {
-  memberId: string | null;
+  memberIds: string[];
   labelId: string | null;
 }
 
 export function filterBoardPanels(
   panels: BoardPanel[],
-  { memberId, labelId }: BoardFilter
+  { memberIds, labelId }: BoardFilter
 ): BoardPanel[] {
-  if (!memberId && !labelId) return panels;
+  if (memberIds.length === 0 && !labelId) return panels;
   return panels.map((panel) => ({
     ...panel,
     tasks: panel.tasks.filter(
       (task) =>
-        (!memberId || task.memberIds.includes(memberId)) &&
+        (memberIds.length === 0 ||
+          memberIds.some((id) => task.memberIds.includes(id))) &&
         (!labelId || task.labelIds.includes(labelId))
     ),
   }));
