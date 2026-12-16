@@ -5,6 +5,7 @@ import {
   ArchiveIcon,
   CopyIcon,
   EyeIcon,
+  ForwardIcon,
   MoreHorizontalIcon,
 } from 'lucide-react';
 import {
@@ -32,6 +33,17 @@ export function TaskMenu({ taskId, isFollowing, onClose }: TaskMenuProps) {
   const [isArchiving, setIsArchiving] = useState(false);
   const { runAction } = useSafeTransition();
   const toast = useToast();
+
+  async function copyTaskLink() {
+    const url = new URL(window.location.href);
+    url.search = new URLSearchParams({ task: taskId }).toString();
+    try {
+      await navigator.clipboard.writeText(url.toString());
+      toast.add({ title: 'Link da tarefa copiado!' });
+    } catch {
+      toast.add({ title: 'Não foi possível copiar o link.' });
+    }
+  }
 
   return (
     <>
@@ -73,6 +85,10 @@ export function TaskMenu({ taskId, isFollowing, onClose }: TaskMenuProps) {
           >
             <CopyIcon />
             Duplicar
+          </DropdownMenuItem>
+          <DropdownMenuItem onClick={copyTaskLink}>
+            <ForwardIcon />
+            Compartilhar
           </DropdownMenuItem>
           <DropdownMenuItem onClick={() => setIsArchiving(true)}>
             <ArchiveIcon />
