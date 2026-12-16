@@ -6,8 +6,13 @@ import { MAX_DESCRIPTION_LENGTH } from '@/constants/task';
 import type { TaskDetails } from '@/types/board';
 import { isAdminUser, requireSession } from '@/services/sessionService';
 import {
+  findActiveUserIdByEmail,
+  isConnectedUser,
+} from '@/services/userService';
+import {
   addBoardMember as addBoardMemberRecord,
   archiveBoard as archiveBoardRecord,
+  assertBoardOwner,
   createBoard as createBoardRecord,
   removeBoardMember as removeBoardMemberRecord,
   renameBoard as renameBoardRecord,
@@ -89,8 +94,21 @@ export async function setBoardBackground(
 
 export async function addBoardMember(boardId: string, userId: string) {
   const { user } = await requireSession();
+  if (!(await isConnectedUser(user.id, userId))) {
+    throw new Error('User not found');
+  }
   await addBoardMemberRecord(boardId, user.id, userId);
   revalidatePath('/dashboard', 'layout');
+}
+
+export async function addBoardMemberByEmail(boardId: string, email: string) {
+  const { user } = await requireSession();
+  await assertBoardOwner(boardId, user.id);
+  const userId = await findActiveUserIdByEmail(cleanText(email));
+  if (!userId) return { isNotFound: true };
+  await addBoardMemberRecord(boardId, user.id, userId);
+  revalidatePath('/dashboard', 'layout');
+  return { isNotFound: false };
 }
 
 export async function removeBoardMember(boardId: string, userId: string) {

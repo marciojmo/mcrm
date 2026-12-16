@@ -1,15 +1,16 @@
 import { calculateTaskStats } from '@/lib/calculateTaskStats';
 import { prisma } from '@/lib/prisma';
 import { visibleTo } from '@/services/boardService';
+import { sharesBoardWith } from '@/services/userService';
 import type { HomeOverview, HomeView } from '@/types/home';
 
 const MAX_DEADLINES = 3;
 const MAX_MENTIONS = 10;
 const MAX_TOP_SCORERS = 3;
 
-async function getTeamScores(today: string) {
+async function getTeamScores(userId: string, today: string) {
   const users = await prisma.user.findMany({
-    where: { banned: false },
+    where: sharesBoardWith(userId),
     select: {
       id: true,
       name: true,
@@ -17,7 +18,7 @@ async function getTeamScores(today: string) {
         where: {
           task: {
             archivedAt: null,
-            panel: { archivedAt: null, board: { archivedAt: null } },
+            panel: { archivedAt: null, board: visibleTo(userId) },
           },
         },
         select: { task: { select: { completedAt: true, dueDate: true } } },
@@ -42,7 +43,7 @@ export async function getHomeOverview(
 ): Promise<HomeOverview> {
   const isOverview = view === 'overview';
   const [team, deadlines, mentions] = await Promise.all([
-    getTeamScores(today),
+    getTeamScores(userId, today),
     prisma.task.findMany({
       where: {
         archivedAt: null,

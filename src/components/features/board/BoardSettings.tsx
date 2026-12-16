@@ -69,13 +69,7 @@ export function BoardSettings({
       {isOwner && (
         <section className="flex flex-col gap-2">
           <h2 className="text-base font-semibold">Adicionar participante</h2>
-          {candidates.length === 0 ? (
-            <p className="text-sm text-muted-foreground">
-              Todos os usuários já participam deste quadro.
-            </p>
-          ) : (
-            <AddBoardMemberSearch boardId={boardId} candidates={candidates} />
-          )}
+          <AddBoardMemberSearch boardId={boardId} candidates={candidates} />
         </section>
       )}
       {isOwner && (

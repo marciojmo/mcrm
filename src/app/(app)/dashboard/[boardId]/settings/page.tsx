@@ -4,7 +4,7 @@ import { BoardBreadcrumb } from '@/components/features/board/BoardBreadcrumb';
 import { BoardSettings } from '@/components/features/board/BoardSettings';
 import { getBoard, listBoardMembers } from '@/services/boardService';
 import { requireSession } from '@/services/sessionService';
-import { listUsers } from '@/services/userService';
+import { listConnectedUsers } from '@/services/userService';
 import DashboardLoading from '../../loading';
 
 async function Settings({
@@ -17,7 +17,7 @@ async function Settings({
   const [board, members, users] = await Promise.all([
     getBoard(boardId, user.id),
     listBoardMembers(boardId),
-    listUsers(),
+    listConnectedUsers(user.id),
   ]);
   if (!board) notFound();
   const memberIds = new Set(members.map((member) => member.id));
