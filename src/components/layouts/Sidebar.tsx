@@ -76,7 +76,7 @@ export function SidebarNav({
       {isAdmin && (
         <Link href="/admin" className={NAV_ITEM_CLASS} onClick={onNavigate}>
           <ShieldIcon className="size-4" />
-          God mode
+          Modo Administrador
         </Link>
       )}
     </>

@@ -25,7 +25,7 @@ export function AdminSidebar() {
     <aside className="flex w-60 shrink-0 flex-col gap-4 border-r bg-sidebar p-3">
       <span className="flex items-center gap-2 px-2 py-1 font-semibold">
         <ShieldIcon className="size-4 text-primary" />
-        God mode
+        Modo Administrador
       </span>
       <nav className="flex min-h-0 flex-1 flex-col gap-1">
         {NAV_ITEMS.map(({ href, label, icon: Icon }) => {
