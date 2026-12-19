@@ -108,12 +108,20 @@ export async function setBoardBackground(
   if (count === 0) throw new Error('Board not found');
 }
 
+async function assertBoardOwner(boardId: string, ownerId: string) {
+  const board = await prisma.board.findFirst({
+    where: { id: boardId, ownerId, archivedAt: null },
+    select: { id: true },
+  });
+  if (!board) throw new Error('Board not found');
+}
+
 export async function addBoardMember(
   boardId: string,
   ownerId: string,
   userId: string
 ) {
-  await prisma.board.findFirstOrThrow({ where: { id: boardId, ownerId } });
+  await assertBoardOwner(boardId, ownerId);
   return prisma.boardMember.upsert({
     where: { boardId_userId: { boardId, userId } },
     create: { boardId, userId },
@@ -126,7 +134,7 @@ export async function removeBoardMember(
   ownerId: string,
   userId: string
 ) {
-  await prisma.board.findFirstOrThrow({ where: { id: boardId, ownerId } });
+  await assertBoardOwner(boardId, ownerId);
   await prisma.boardMember.deleteMany({ where: { boardId, userId } });
 }
 

@@ -28,7 +28,7 @@ export function LabelForm({ boardId, label, onDone }: LabelFormProps) {
   const [color, setColor] = useState(label?.color ?? LABEL_COLORS[0]);
   const { isPending, runAction } = useSafeTransition();
 
-  function run(action: () => Promise<void>, errorMessage?: string) {
+  function run(action: () => Promise<unknown>, errorMessage?: string) {
     runAction(
       async () => {
         await action();

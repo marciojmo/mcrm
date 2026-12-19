@@ -1,14 +1,8 @@
 'use server';
 
 import { revalidatePath } from 'next/cache';
+import { cleanText } from '@/lib/cleanText';
 import { LABEL_COLORS } from '@/constants/labelColors';
-import {
-  addChecklist as addChecklistRecord,
-  addChecklistItem as addChecklistItemRecord,
-  deleteChecklist as deleteChecklistRecord,
-  deleteChecklistItem as deleteChecklistItemRecord,
-  setChecklistItemDone as setChecklistItemDoneRecord,
-} from '@/services/checklistService';
 import {
   addComment as addCommentRecord,
   deleteComment as deleteCommentRecord,
@@ -28,9 +22,7 @@ import { toggleTaskMember as toggleTaskMemberRecord } from '@/services/memberSer
 import {
   assertAttachmentAccess,
   assertBoardAccess,
-  assertChecklistAccess,
   assertCommentAccess,
-  assertChecklistItemAccess,
   assertLabelAccess,
   assertTaskAccess,
   assertTaskReadAccess,
@@ -40,12 +32,6 @@ import { getTaskExtras as getTaskExtrasRecord } from '@/services/taskExtrasServi
 
 const MAX_NAME_LENGTH = 200;
 const MAX_COMMENT_LENGTH = 5000;
-
-function cleanText(value: string, maxLength = MAX_NAME_LENGTH) {
-  const text = value.trim();
-  if (!text || text.length > maxLength) throw new Error('Invalid text');
-  return text;
-}
 
 function cleanColor(color: string) {
   if (!LABEL_COLORS.includes(color)) throw new Error('Invalid color');
@@ -78,12 +64,13 @@ export async function createLabel(
 ) {
   const { user } = await requireSession();
   await assertBoardAccess(user.id, boardId);
-  await createLabelRecord(
+  const { id } = await createLabelRecord(
     boardId,
     name.trim().slice(0, MAX_NAME_LENGTH),
     cleanColor(color)
   );
   await refresh();
+  return id;
 }
 
 export async function updateLabel(id: string, name: string, color: string) {
@@ -121,41 +108,6 @@ export async function toggleTaskMember(taskId: string, userId: string) {
   await refresh();
 }
 
-export async function addChecklist(taskId: string, title: string) {
-  const { user } = await requireSession();
-  await assertTaskAccess(user.id, taskId);
-  await addChecklistRecord(taskId, cleanText(title));
-  await refresh();
-}
-
-export async function deleteChecklist(checklistId: string) {
-  const { user } = await requireSession();
-  await assertChecklistAccess(user.id, checklistId);
-  await deleteChecklistRecord(checklistId);
-  await refresh();
-}
-
-export async function addChecklistItem(checklistId: string, text: string) {
-  const { user } = await requireSession();
-  await assertChecklistAccess(user.id, checklistId);
-  await addChecklistItemRecord(checklistId, cleanText(text));
-  await refresh();
-}
-
-export async function setChecklistItemDone(itemId: string, isDone: boolean) {
-  const { user } = await requireSession();
-  await assertChecklistItemAccess(user.id, itemId);
-  await setChecklistItemDoneRecord(itemId, isDone);
-  await refresh();
-}
-
-export async function deleteChecklistItem(itemId: string) {
-  const { user } = await requireSession();
-  await assertChecklistItemAccess(user.id, itemId);
-  await deleteChecklistItemRecord(itemId);
-  await refresh();
-}
-
 export async function addComment(
   taskId: string,
   body: string,
@@ -163,13 +115,14 @@ export async function addComment(
 ) {
   const { user } = await requireSession();
   await assertTaskAccess(user.id, taskId);
-  await addCommentRecord(
+  const { id } = await addCommentRecord(
     taskId,
     user.id,
     cleanText(body, MAX_COMMENT_LENGTH),
     mentionedUserIds
   );
   await refresh();
+  return id;
 }
 
 export async function updateComment(
@@ -203,12 +156,13 @@ export async function addLinkAttachment(
   const { user } = await requireSession();
   await assertTaskAccess(user.id, taskId);
   const cleanUrlValue = cleanUrl(url);
-  await addLinkAttachmentRecord(
+  const { id } = await addLinkAttachmentRecord(
     taskId,
     cleanUrlValue,
     name.trim().slice(0, MAX_NAME_LENGTH) || cleanUrlValue
   );
   await refresh();
+  return id;
 }
 
 export async function deleteAttachment(attachmentId: string) {

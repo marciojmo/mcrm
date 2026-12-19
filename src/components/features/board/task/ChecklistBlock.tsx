@@ -6,7 +6,7 @@ import {
   deleteChecklist,
   deleteChecklistItem,
   setChecklistItemDone,
-} from '@/app/(app)/dashboard/taskActions';
+} from '@/app/(app)/dashboard/checklistActions';
 import { AddTextForm } from '@/components/ui/AddTextForm';
 import { Button } from '@/components/ui/Button';
 import { ConfirmDeleteButton } from '@/components/ui/ConfirmDeleteButton';

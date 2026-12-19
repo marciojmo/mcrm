@@ -84,6 +84,9 @@ export function UserMenu({
         <DropdownMenuItem disabled={isGoogleLinked} onClick={linkGoogle}>
           {isGoogleLinked ? 'Conta Google vinculada' : 'Vincular conta Google'}
         </DropdownMenuItem>
+        <DropdownMenuItem onClick={() => router.push('/agents')}>
+          Agentes de IA
+        </DropdownMenuItem>
         <DropdownMenuItem onClick={signOut}>Sair</DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
