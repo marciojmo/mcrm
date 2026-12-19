@@ -10,6 +10,7 @@ import {
   updateAccountProfile,
   resetUserPassword as resetUserPasswordRecord,
 } from '@/services/accountUserService';
+import { revokeAgentToken } from '@/services/agentTokenService';
 import { requireAdmin } from '@/services/sessionService';
 import type { UserRole } from '@/types/accountUser';
 
@@ -90,5 +91,11 @@ export async function deactivateUser(userId: string) {
 export async function reactivateUser(userId: string) {
   await requireAdmin();
   await reactivateUserRecord(cleanText(userId));
+  revalidatePath('/admin', 'layout');
+}
+
+export async function revokeUserAgentToken(userId: string, tokenId: string) {
+  await requireAdmin();
+  await revokeAgentToken(cleanText(tokenId), cleanText(userId));
   revalidatePath('/admin', 'layout');
 }

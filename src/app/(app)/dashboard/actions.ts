@@ -2,6 +2,7 @@
 
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
+import { cleanText } from '@/lib/cleanText';
 import { MAX_DESCRIPTION_LENGTH } from '@/constants/task';
 import type { TaskDetails } from '@/types/board';
 import { isAdminUser, requireSession } from '@/services/sessionService';
@@ -35,14 +36,7 @@ import {
   updateTask as updateTaskRecord,
 } from '@/services/taskService';
 
-const MAX_TEXT_LENGTH = 200;
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
-
-function cleanText(value: string) {
-  const text = typeof value === 'string' ? value.trim() : '';
-  if (!text || text.length > MAX_TEXT_LENGTH) throw new Error('Invalid text');
-  return text;
-}
 
 function cleanDescription(value: string | null) {
   if (!value) return null;
@@ -109,8 +103,9 @@ export async function archiveBoard(boardId: string) {
 export async function createPanel(boardId: string, name: string) {
   const { user } = await requireSession();
   await assertBoardAccess(user.id, boardId);
-  await createPanelRecord(boardId, cleanText(name));
+  const { id } = await createPanelRecord(boardId, cleanText(name));
   revalidatePath('/dashboard', 'layout');
+  return id;
 }
 
 export async function reorderPanels(panelIds: string[]) {
@@ -123,8 +118,9 @@ export async function reorderPanels(panelIds: string[]) {
 export async function createTask(panelId: string, title: string) {
   const { user } = await requireSession();
   await assertPanelAccess(user.id, panelId);
-  await createTaskRecord(panelId, cleanText(title));
+  const { id } = await createTaskRecord(panelId, cleanText(title));
   revalidatePath('/dashboard', 'layout');
+  return id;
 }
 
 export async function moveTask(taskId: string, panelId: string, index: number) {
@@ -180,8 +176,9 @@ export async function archiveTask(taskId: string) {
 export async function duplicateTask(taskId: string) {
   const { user } = await requireSession();
   await assertTaskAccess(user.id, taskId);
-  await duplicateTaskRecord(taskId);
+  const { id } = await duplicateTaskRecord(taskId);
   revalidatePath('/dashboard', 'layout');
+  return id;
 }
 
 export async function toggleTaskFollower(taskId: string) {

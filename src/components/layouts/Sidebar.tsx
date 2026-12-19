@@ -2,13 +2,14 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { SquareKanban, HomeIcon, ShieldIcon } from 'lucide-react';
+import { BotIcon, SquareKanban, HomeIcon, ShieldIcon } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import type { BoardSummary } from '@/types/board';
 
 const NAV_ITEMS = [
   { href: '/home', label: 'Início', Icon: HomeIcon },
   { href: '/dashboard', label: 'Quadros', Icon: SquareKanban },
+  { href: '/agents', label: 'Agentes', Icon: BotIcon },
 ];
 
 export const NAV_ITEM_CLASS =

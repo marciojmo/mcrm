@@ -9,7 +9,7 @@ import { useSafeTransition } from '@/hooks/useSafeTransition';
 interface AddTextFormProps {
   addLabel: string;
   placeholder: string;
-  onSubmit: (text: string) => Promise<void>;
+  onSubmit: (text: string) => Promise<unknown>;
 }
 
 export function AddTextForm({

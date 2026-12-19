@@ -2,7 +2,7 @@
 
 import { useRef, useState } from 'react';
 import { SquareCheckIcon } from 'lucide-react';
-import { addChecklist } from '@/app/(app)/dashboard/taskActions';
+import { addChecklist } from '@/app/(app)/dashboard/checklistActions';
 import { Button, buttonVariants } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import {
